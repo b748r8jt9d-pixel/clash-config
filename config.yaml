@@ -1,0 +1,38 @@
+mixed-port: 7890
+socks-port: 7891
+redir-port: 7892
+allow-lan: false
+mode: rule
+log-level: info
+external-controller: 0.0.0.0:9090
+dns:
+  enable: true
+  nameserver:
+    - 223.5.5.5
+    - 8.8.8.8
+
+proxies:
+  - name: "US_38.30.216.136_NewYorkCity"
+    type: socks5
+    server: zd.fstk.cc
+    port: 5001
+    username: qUJZ3zetfs
+    password: 8Kn5t5KO
+    udp: true
+
+proxy-groups:
+  - name: "🚀 代理选择"
+    type: select
+    proxies:
+      - "US_38.30.216.136_NewYorkCity"
+      - DIRECT
+
+  - name: "🌍 国外网站"
+    type: select
+    proxies:
+      - "🚀 代理选择"
+      - "US_38.30.216.136_NewYorkCity"
+      - DIRECT
+
+rules:
+  - MATCH,🚀 代理选择
